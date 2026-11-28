@@ -8,6 +8,13 @@ GitHub：<https://github.com/CallMeSUCH>
 
 ---
 
+**在线演示（GitHub Pages，静态版）：**  
+https://callmesuch.github.io/weather-rumor-judger-demo/
+
+> GitHub Pages 只托管前端静态页面：词库、案例和规则判定可用；实时核验/官方数据 API 需要本地运行 `backend/server.py`。
+
+---
+
 ## 这是什么
 
 一个面向气象信息素养的规则化判别工具。输入一句天气说法，系统会：

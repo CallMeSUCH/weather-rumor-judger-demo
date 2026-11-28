@@ -88,6 +88,10 @@
 
     window.addEventListener('hashchange', route);
     document.addEventListener('paste', handlePasteImage);
+    if (location.hostname.endsWith('github.io')) {
+      const staticNote = $('#static-mode-note');
+      if (staticNote) staticNote.style.display = '';
+    }
     route();
   }
 
