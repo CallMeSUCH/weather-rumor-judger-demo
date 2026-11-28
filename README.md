@@ -59,6 +59,16 @@ https://callmesuch.github.io/weather-rumor-judger-demo/
 
 ## 快速开始
 
+### Windows 单文件版
+
+运行 `build_exe.bat` 可生成：
+
+```text
+dist\气象信息判别器.exe
+```
+
+双击后会启动本地服务并自动打开网页。关闭控制窗口会停止服务。
+
 ### 方式一：完整版（静态页 + 数据 API）
 
 需要 Python 3.10+，后端只使用标准库。

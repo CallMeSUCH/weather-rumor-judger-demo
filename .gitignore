@@ -4,6 +4,11 @@ __pycache__/
 .venv/
 venv/
 
+# PyInstaller build artifacts
+build/
+dist/
+*.spec
+
 # Local runtime cache and temporary files
 backend/cache/
 tempjson/

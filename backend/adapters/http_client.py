@@ -7,13 +7,19 @@ from __future__ import annotations
 import gzip
 import hashlib
 import json
+import os
+import sys
 import time
 import zlib
 from pathlib import Path
 from urllib.error import HTTPError, URLError
 from urllib.request import Request, urlopen
 
-CACHE_DIR = Path(__file__).resolve().parent.parent / "cache"
+if getattr(sys, "frozen", False):
+    _data_root = Path(os.environ.get("LOCALAPPDATA", Path.home())) / "WeatherRumorJudger"
+    CACHE_DIR = _data_root / "cache"
+else:
+    CACHE_DIR = Path(__file__).resolve().parent.parent / "cache"
 CACHE_DIR.mkdir(parents=True, exist_ok=True)
 
 USER_AGENT = "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/120 Safari/537.36 MeteorologyTermChecker/0.1"

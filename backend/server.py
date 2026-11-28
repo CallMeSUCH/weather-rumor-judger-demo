@@ -21,7 +21,7 @@ from http.server import SimpleHTTPRequestHandler, ThreadingHTTPServer
 from pathlib import Path
 from urllib.parse import parse_qs, urlparse
 
-BASE = Path(__file__).resolve().parent.parent
+BASE = Path(getattr(sys, "_MEIPASS", Path(__file__).resolve().parent.parent)) if getattr(sys, "frozen", False) else Path(__file__).resolve().parent.parent
 WEB = BASE / "web"
 DATA = WEB / "data"
 
@@ -58,7 +58,10 @@ class Handler(SimpleHTTPRequestHandler):
         self.json_response(payload, status=status)
 
     def log_message(self, fmt, *args):
-        sys.stderr.write("[%s] %s\n" % (self.log_date_time_string(), fmt % args))
+        stream = sys.stderr
+        if stream is None:
+            return
+        stream.write("[%s] %s\n" % (self.log_date_time_string(), fmt % args))
 
     # ---------- routing ----------
     def do_OPTIONS(self):
