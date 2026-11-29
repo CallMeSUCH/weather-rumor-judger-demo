@@ -10,6 +10,7 @@ python -m PyInstaller --noconfirm --clean --onefile --windowed ^
   --paths "%~dp0backend" ^
   --add-data "%~dp0web;web" ^
   --add-data "%~dp0backend\ocr_windows.ps1;backend" ^
+  --add-data "%~dp0backend\ocr_windows.ps1;." ^
   "%~dp0launcher.py"
 if errorlevel 1 goto :error
 echo.

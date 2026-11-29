@@ -16,7 +16,21 @@ import sys
 import time
 from pathlib import Path
 
-SCRIPT = Path(__file__).resolve().parent.parent / "ocr_windows.ps1"
+def _find_script() -> Path:
+    root = Path(getattr(sys, "_MEIPASS", Path(__file__).resolve().parent.parent))
+    candidates = [
+        root / "ocr_windows.ps1",
+        Path(__file__).resolve().parent.parent / "ocr_windows.ps1",
+        Path(__file__).resolve().parent / "ocr_windows.ps1",
+        Path(__file__).resolve().parent.parent.parent / "ocr_windows.ps1",
+    ]
+    for candidate in candidates:
+        if candidate.exists():
+            return candidate
+    return candidates[0]
+
+
+SCRIPT = _find_script()
 
 
 def normalize_text(text: str) -> str:

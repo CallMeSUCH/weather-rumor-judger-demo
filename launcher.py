@@ -100,8 +100,11 @@ def main():
     row = tk.Frame(win, bg="#f7f9fb")
     row.pack(pady=12)
 
-    def open_page():
+    def open_page(auto=False):
         webbrowser.open(url)
+        if auto:
+            # 让浏览器拿到焦点，避免用户把 Ctrl+V 粘贴到控制窗口。
+            win.after(700, win.iconify)
 
     def quit_app():
         if messagebox.askokcancel(APP_NAME, "停止本地服务并退出？"):
@@ -118,11 +121,11 @@ def main():
 
     tk.Button(row, text="打开网页", width=14, command=open_page).pack(side="left", padx=6)
     tk.Button(row, text="退出", width=10, command=quit_app).pack(side="left", padx=6)
-    tk.Label(win, text="关闭此窗口会停止本地服务。",
+    tk.Label(win, text="在网页中按 Ctrl+V 可粘贴截图；浏览器未置前时请点任务栏浏览器。",
              font=("Microsoft YaHei UI", 8), bg="#f7f9fb", fg="#6b7280").pack(pady=(0, 8))
 
     win.protocol("WM_DELETE_WINDOW", quit_app)
-    win.after(250, open_page)
+    win.after(250, lambda: open_page(True))
     win.mainloop()
 
 
