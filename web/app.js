@@ -201,7 +201,7 @@
   const PLACE_STOP = ['全市', '城区', '市区', '全省', '全区', '地区', '灾区', '郊区', '景区', '山区', '库区', '牧区'];
 
   // 带行政后缀的地名候选：不依赖白名单，用于发现“写了但库里没有”的地名
-  const PLACE_RE = /[\u4e00-\u9fa5]{2,6}(?:省|市|县|区|镇|乡|盟|旗)/g;
+  const PLACE_RE = /[\u4e00-\u9fa5]{2,6}(?:省|市|县|区|镇|乡|盟|旗|城)/g;
 
   const SEA_AREAS = ['西北太平洋', '南海', '东海', '黄海', '渤海', '赤道中东太平洋', '赤道太平洋', '西太平洋'];
   const WMO_STATIONS = {
@@ -443,6 +443,11 @@
     else if (knownCand) {
       locationRaw = knownCand;
       locationLevel = /(县|区|镇|乡)$/.test(knownCand) ? '区县' : '省/市';
+    }
+    else if (placeCandidates.length) {
+      // 写了疑似地名但库中没有：保留下来用于核查和展示，不悄悄丢掉。
+      locationRaw = placeCandidates[0];
+      locationLevel = '未核实';
     }
     if (/(全市|城区|全省|全境)/.test(text) && (place || knownCand)) locationLevel = '省/市（区域平均）';
 
@@ -730,7 +735,7 @@
     if (entity.nonEarth) {
       add('location_valid', '地点真实性', 'fail', `识别到“${entity.nonEarth}”，不属于地球大气观测范围；地面气象观测规范不适用。`);
     } else if (entity.state === 'unverified') {
-      add('location_valid', '地点真实性', 'fail', `「${entity.unverified.join('、')}」未在行政区划库（省/市/县三级）中，无法核实其是否存在。若确为真实地名，请补充上级行政区（如“浙江省安吉县”）。`);
+      add('location_valid', '地点真实性', 'fail', `「${entity.unverified.join('、')}」未在行政区划库（省/市/县三级）中，疑似虚构或未收录地名，无法核实其是否存在。若确为真实地名，请补充上级行政区（如“浙江省安吉县”）。`);
     } else if (entity.state === 'partially') {
       add('location_valid', '地点真实性', 'warn', `上级地名已识别，但「${entity.unverified.join('、')}」未在库中；若是真实小地名，可人工确认后忽略。`);
     } else if (entity.state === 'absent') {
@@ -812,6 +817,10 @@
       return '这句话存在术语/口径冲突：同一个词在不同标准下不是同一个量，不能直接下结论。';
     }
     if (verdict === 'D') {
+      const locationFail = checks.find(c => c.id === 'location_valid' && c.status === 'fail' && /未在行政区划库/.test(c.note));
+      if (locationFail) {
+        return `${locationFail.note}\n系统不猜，先判“信息不足”；请先确认地点是否真实。`;
+      }
       const missing = [];
       if (checks.some(c => c.id === 'subject' && c.status === 'fail')) missing.push('天气现象');
       if (checks.some(c => c.id === 'time' && c.status === 'fail')) missing.push('事件时段/时间窗口');
