@@ -302,7 +302,7 @@
     "value": "100 mm",
     "reference": "未说明",
     "verdict": "C",
-    "confidence": "高",
+    "confidence": "中",
     "summary": "“特大暴雨”是 24 小时 ≥250 mm（12 小时 ≥140 mm）的等级，不能用 1 小时雨量套用。1 小时 100 mm 属于短时强降水；若持续，24 小时累计可能达到特大暴雨，但必须看 24h 总量。",
     "decomposition": [
       [
